@@ -1,0 +1,12 @@
+services:
+  coming-soon:
+    image: coming-soon:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coming_soon
+    restart: unless-stopped
+networks:
+  default:
+    name: pangolin
+    external: true
