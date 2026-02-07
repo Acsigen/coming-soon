@@ -12,5 +12,9 @@ COPY --from=builder /app/src/index.html /app/index.html
 
 EXPOSE 8080
 
+RUN adduser -D gouser && chown -R gouser: /app
+
+USER gouser
+
 ENTRYPOINT ["/app/coming-soon"]
 
